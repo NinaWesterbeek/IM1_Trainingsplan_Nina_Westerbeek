@@ -1,0 +1,146 @@
+/*root spricht das oberste element in html an, variabeln hier definiert gilten für die ganze webseite */
+:root{
+    --violett:#6c4489;
+    --gelb: #F8DE85;
+    --beige: #f3eee8;}
+/*Variabeln ist wie eine Bibliothek zum speichern von Farbwerten und co, sie starten mit --*/
+
+.darkmode {
+    --violett: #30223d;
+    --gelb: #F8DE85;
+    --beige: #19161f;;}
+
+/*Sternchen steht für denn ganzen HTML Code*/
+* {margin: 0;
+    padding: 0;
+    box-sizing: border-box;}
+
+body {
+    font-family: "Avenir Next", sans-serif;
+    background-color: var(--beige);
+    color: #6c4489;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;}
+
+header {background-color: var(--violett);
+        font-family: "Avenir Next";
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px;}
+
+main {
+    background-color: var(--beige);
+    color: var(--violett);
+    padding: 40px 60px;
+    flex: 1; /*beduetet das der verfügbare platz verwendet wird bis zum footer nach unten*/
+}
+
+
+footer {background-color: var(--violett);}
+
+h1 {font-size: 2.5rem;
+    color:var(--gelb);}
+
+h2 {font-size: 1.5rem}
+
+/*Aussehen Navigation*/
+.hauptnavigation ul {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    list-style: none;}
+
+/*Farbdefinition von Navigation einzelpunkte*/
+.hauptnavigation a  {color: var(--gelb);}
+
+
+  /*Verhalten Trainings Kacheln zueinander*/
+.trainingsplan {display: flex;
+    flex-direction: row;
+    gap: 30px;
+    margin-top: 80px;}
+
+/*aussehen Trainingskacheln*/
+.trainingskachel {
+    background-color: var(--violett);
+    color: var(--beige);
+    border-radius: 20px;
+    padding: 30px;
+    flex: 1;
+    text-align: center;}
+
+/*aussehen h3 nur in der Klasse*/
+.trainingskachel h3 {font-size: 1.5rem;
+margin-bottom: 1px;}
+
+/*aussehen h4 nur in der Klasse*/
+.trainingskachel h4 {
+    font-size: 2rem;
+    color: var(--gelb);
+    text-transform: uppercase;
+    margin-top: 20px;}
+
+/*aussehen p nur in der Klasse*/
+.trainingskachel p {
+    font-size: 1.5rem;
+    margin-top: 1px;}
+
+
+footer {
+    background-color: var(--violett);
+    padding: 30px 60px;
+    display: flex;
+    justify-content: flex-end;}
+
+/*Button Dark / Light*/
+.modus {
+    background-color: transparent;
+    color: var(--gelb);
+    border: 2px solid var(--gelb);
+    border-radius: 30px;
+    padding: 10px 20px;}
+
+.uebermich {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 40px;
+    align-items: start;}
+
+.uebermich img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    aspect-ratio: 5/6;
+    object-fit: cover;
+    border: 5px solid var(--violett);}
+
+.uebersichtziele {display: flex;
+    flex-direction: row;
+    gap: 30px;
+    background-color: #6c4489;
+    border-radius: 20px;
+    margin: 20px 0px;}
+
+.ziele {
+    background-color: var(--violett);
+    color: var(--beige);
+    border-radius: 20px;
+    padding: 30px;
+    flex: 1;
+    text-align: center;}
+
+.ziele h2 {color: var(--gelb);}
+
+.ziele h3 {text-transform:uppercase;}
+
+.impressum {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 40px;
+    align-items: center;}
+
+.impressum p {flex-direction: column}
+
+.beschreibung p {margin-bottom: 20px;}
