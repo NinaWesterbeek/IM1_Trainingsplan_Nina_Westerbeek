@@ -1,41 +1,47 @@
 /*root spricht das oberste element in html an, variabeln hier definiert gilten für die ganze webseite */
 :root{
-    --violett:#6c4489;
-    --gelb: #F8DE85;
-    --beige: #f3eee8;}
+    --violett:#32263E;
+    --gelb: #D4F44A;
+    --beige: #F2F1EC;
+    --hintergrund: var(--beige);
+    --textfarbe: var(--violett);
+    --kachelhintergrund: var(--beige);
+    --rahmen: var(--violett);
+
+}
 /*Variabeln ist wie eine Bibliothek zum speichern von Farbwerten und co, sie starten mit --*/
 
 .darkmode {
-    --violett: #30223d;
-    --gelb: #F8DE85;
-    --beige: #19161f;;}
+    --hintergrund: #19161F;
+    --textfarbe: var(--beige);
+    --kachelhintergrund: #24202B;
+    --rahmen: #82738F;
+}
 
-/*Sternchen steht für denn ganzen HTML Code*/
+/*Sternchen steht für denn ganzen HTML Code und ist ein Universalselektor*/
 * {margin: 0;
     padding: 0;
     box-sizing: border-box;}
 
 body {
     font-family: "Avenir Next", sans-serif;
-    background-color: var(--beige);
-    color: #6c4489;
+    background-color: var(--hintergrund);
+    color: var(--textfarbe);
     min-height: 100vh;
     display: flex;
     flex-direction: column;}
 
 header {background-color: var(--violett);
-        font-family: "Avenir Next";
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 30px 60px;}
+        font-family: "Avenir Next", sans-serif;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 60px;}
 
-main {
-    background-color: var(--beige);
-    color: var(--violett);
-    padding: 40px 60px;
-    flex: 1; /*beduetet das der verfügbare platz verwendet wird bis zum footer nach unten*/
-}
+main    {background-color: var(--hintergrund);
+        color: var(--textfarbe);
+        padding: 40px 60px;
+        flex: 1; /*beduetet das der verfügbare platz verwendet wird bis zum footer nach unten*/}
 
 
 footer {background-color: var(--violett);}
@@ -60,32 +66,104 @@ h2 {font-size: 1.5rem}
 .trainingsplan {display: flex;
     flex-direction: row;
     gap: 30px;
-    margin-top: 80px;}
+    margin-top: 30px;}
 
 /*aussehen Trainingskacheln*/
 .trainingskachel {
-    background-color: var(--violett);
-    color: var(--beige);
-    border-radius: 20px;
-    padding: 30px;
+    background-color: var(--kachelhintergrund);
+    color: var(--textfarbe);
+    border: 1px solid var(--rahmen);
     flex: 1;
-    text-align: center;}
+    text-align: left;}
+
+.trainingskachel.aktiv {
+    background-color: var(--gelb);
+    color: var(--violett);
+}
 
 /*aussehen h3 nur in der Klasse*/
-.trainingskachel h3 {font-size: 1.5rem;
-margin-bottom: 1px;}
+.trainingskachel h3 {
+    background-color: var(--violett);
+    color: var(--gelb);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    padding: 15px 20px;
+}
 
 /*aussehen h4 nur in der Klasse*/
 .trainingskachel h4 {
-    font-size: 2rem;
-    color: var(--gelb);
+    font-size: 1rem;
+    color: inherit;
     text-transform: uppercase;
-    margin-top: 20px;}
+    padding: 10px 20px 0;
+}
 
 /*aussehen p nur in der Klasse*/
 .trainingskachel p {
-    font-size: 1.5rem;
-    margin-top: 1px;}
+    font-size: 1rem;
+    padding: 5px 20px;
+}
+
+.trainingskachel .distanz {
+    font-size: 3.5rem;
+    font-weight: bold;
+    padding: 0px 20px 15px;
+}
+
+.trainingskachel .distanz span{
+    font-size: 1rem;
+    font-weight: normal;
+    margin-left: 6px;
+}
+
+.trainingsstatus {
+    background-color: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    padding: 10px 15px;
+    margin: 0px 20px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.trainingsuebersicht{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.trainingsuebersicht h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.countdown {
+    background-color: var(--violett);
+    color: var(--gelb);
+    padding: 30px;
+}
+
+.wochenuebersicht {
+    background-color: var(--kachelhintergrund);
+    color: var(--textfarbe);
+    border: 1px solid var(--rahmen);
+    padding: 30px;
+}
+
+.kennzahl {
+    font-size: 5rem;
+    font-weight: bold;
+}
+
+.kennzahl span {
+    font-size: 1.2rem;
+    font-weight: normal;
+    margin-left: 1px;
+    text-transform: uppercase;
+}
+
 
 
 footer {
@@ -104,67 +182,174 @@ footer {
 
 .uebermich {
     display: grid;
-    grid-template-columns: 1fr 3fr;
+    grid-template-columns: 1fr 1.5fr;
     gap: 40px;
-    align-items: start;}
+    align-items: start;
+}
+
+.beschreibung h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.beschreibung p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 65ch;
+}
 
 .uebermich img {
     width: 100%;
     height: auto;
-    border-radius: 20px;
     aspect-ratio: 5/6;
     object-fit: cover;
-    border: 5px solid var(--violett);}
+    border: 5px solid var(--rahmen);
+    object-position: center 10%;
+}
 
 .uebersichtziele {display: flex;
     flex-direction: row;
     gap: 30px;
-    background-color: #6c4489;
-    border-radius: 20px;
-    margin: 20px 0px;}
+    background-color: var(--violett);
+    margin: 30px 0px;}
 
 .ziele {
     background-color: var(--violett);
     color: var(--beige);
-    border-radius: 20px;
     padding: 30px;
     flex: 1;
-    text-align: center;}
+    text-align: start;}
 
-.ziele h2 {color: var(--gelb);}
+.ziele h2 {
+    color: var(--gelb);
+    font-size: 2.5rem;
+}
 
-.ziele h3 {text-transform:uppercase;}
+.ziele h3 {
+    text-transform:uppercase;
+    font-size: 1rem;
+    font-weight: normal;
+    margin-top: 5px;
+}
 
 .impressum {
     display: grid;
-    grid-template-columns: 1fr 3fr;
+    grid-template-columns: 1fr 1.5fr;
     gap: 40px;
-    align-items: center;}
-
-.impressum p {flex-direction: column}
-
-.beschreibung p {margin-bottom: 20px;}
+    align-items: start;}
 
 .kontaktmain {
     display: grid;
-    grid-template-columns-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 40px;}
+
 
 .kontaktl {
     display: flex;
     flex-direction: column;
     gap: 20px;}
 
+.kontaktl h2 {
+    color: var(--textfarbe);
+    font-size: 2rem;
+   }
+
+.kontakt p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
 
 .kontaktl img {
     width: 100%;
     height: auto;
-    border-radius: 20px;
     aspect-ratio: 5/6;
     object-fit: cover;
-    border: 5px solid var(--violett);}
+    border: 5px solid var(--rahmen);
+}
 
 .kontaktr {
     display: flex;
     flex-direction: column;
     gap: 20px;}
+
+
+.kontaktformular {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--violett);
+    color: var(--beige);
+    padding: 30px;
+    flex: 1;}
+
+.kontaktformular input,
+.kontaktformular textarea {
+    background-color: var(--kachelhintergrund);
+    color: var(--textfarbe);
+    border: 1px solid var(--rahmen);
+    font-family: inherit;
+}
+
+/*Padding Eingabefelder*/
+.kontaktformular input {
+    padding: 15px;}
+
+/*Vorname / Name / Mail dick schreiben und geld*/
+.kontaktformular label {
+    font-weight: bold;
+    color: var(--gelb)
+}
+
+/*Eigenschaften Textfeld*/
+.kontaktformular textarea {
+    padding: 15px;
+    min-height: 150px;
+}
+
+/*Aussehen  Knopf Absenden*/
+.kontaktformular button {
+    background-color: var(--gelb);
+    color: var(--violett);
+    font-weight: bold;
+    padding: 15px;
+    border: none;
+    font-size: 1rem;
+    text-transform: uppercase;
+    }
+
+/*Bildschrimbreite anpassungen*/
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .hauptnavigation ul {
+        gap: 20px;
+        flex-wrap: wrap;
+}
+
+    main {
+        padding: 30px 20px;
+}
+
+    footer {
+        padding: 20px;
+}
+    .trainingsplan {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .trainingsuebersicht {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}

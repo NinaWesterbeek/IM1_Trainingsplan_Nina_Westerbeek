@@ -22,8 +22,6 @@
             <li>    <a href="kontakt.html">Kontakt</a>  </li>
         </ul>
     </nav>
-
-
 </header>
 
 
@@ -31,24 +29,31 @@
 <main>
 <section class="kontaktmain">
     <div class="kontaktl">
-    <h1> READY.SET.TALK!</h1>
-    <h2>Du hast Lauftipps, Fragen oder möchtest einfach Hallo sagen?
-            Ich freue mich auf deine Nachricht!</h2>
-    <img src="bilder/platzhalterbild21km.png" alt="Rennbahn">
-    </div>
-
-    <div class="kontaktr">
-        <h2> Vorname</h2>
-        <h2> Nachname</h2>
-        <h2> Email</h2>
-        <h2> Nachricht</h2>
-
+    <h2> READY.SET.TALK!</h2>
+    <p>Du hast Lust auf eine gemeinsame Laufrunde,
+        möchtest Trainingstipps austauschen oder einfach
+        über das Laufen quatschen? Dann schreib mir!</p>
+    <img src="bilder/nachtlauf.jpg" alt="Nina beim Lauftraining mit Stirnlampe">
     </div>
 
 
+    <!-- Form ist ein Formular für Kontakte -->
+    <form class="kontaktformular">
+        <label for="vorname">Vorname</label>
+        <input type="text" id="vorname" name="vorname">
+
+        <label for="nachname">Nachname</label>
+        <input type="text" id="nachname" name="nachname">
+
+        <label for="email">E-Mail</label>
+        <input type="email" id="email" name="email">
+
+        <label for="nachricht">Nachricht</label>
+        <textarea id="nachricht" name="nachricht"></textarea>
+
+        <button type="submit">Absenden</button>
+    </form>
 </section>
-
-
 
 </main>
 
