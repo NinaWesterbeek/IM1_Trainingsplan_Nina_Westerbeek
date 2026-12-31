@@ -143,6 +143,29 @@ fetch("trainingsplan.json")
 
 // Zeigt das Datum in der Trainingskachel an
                 kachel.querySelector(".trainingsdatum").textContent = kurzdatum;
+                // Sucht den Trainingsbutton innerhalb der Kachel
+                const statusButton = kachel.querySelector(".trainingsstatus");
+                // Erstellt einen eindeutigen Speichernamen pro Trainingsdatum
+                const speichername = "training-" + training.datum;
+                // Prüft beim Laden der Seite, ob das Training erledigt wurde
+                if (localStorage.getItem(speichername) === "erledigt") {
+                    statusButton.classList.add("erledigt");
+                    statusButton.textContent = "Done!";
+                }
+
+// Reagiert auf einen Klick
+                statusButton.addEventListener("click", function() {
+
+                    statusButton.classList.toggle("erledigt");
+
+                    if (statusButton.classList.contains("erledigt")) {
+                        statusButton.textContent = "Done!";
+                        localStorage.setItem(speichername, "erledigt");
+                    } else {
+                        statusButton.textContent = "Let's go!";
+                        localStorage.setItem(speichername, "offen");
+                    }
+                });
                 // Hebt das heutige Training farblich hervor
                 if (trainingsdatum.getTime() === heute.getTime()) {
                     kachel.classList.add("aktiv");

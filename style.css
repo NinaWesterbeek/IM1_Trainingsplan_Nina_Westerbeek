@@ -127,6 +127,19 @@ h2 {font-size: 1.5rem}
     font-weight: bold;
 }
 
+/* Aussehen bei erledigtem Training */
+.trainingsstatus.erledigt {
+    background-color: var(--gelb);
+    color: var(--violett);
+    border-color: var(--violett);
+}
+
+/* Erledigter Button beim aktuellen Trainingstag */
+.trainingskachel.aktiv .trainingsstatus.erledigt {
+    background-color: var(--violett);
+    color: var(--gelb);
+}
+
 .trainingsuebersicht{
     display: grid;
     grid-template-columns: 1fr 1fr;
