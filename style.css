@@ -110,7 +110,7 @@ h2 {font-size: 1.5rem}
     padding: 0px 20px 15px;
 }
 
-.trainingskachel .distanz span{
+.trainingskachel .distanz span:last-child{
     font-size: 1rem;
     font-weight: normal;
     margin-left: 6px;
@@ -157,7 +157,7 @@ h2 {font-size: 1.5rem}
     font-weight: bold;
 }
 
-.kennzahl span {
+.kennzahl span:last-child {
     font-size: 1.2rem;
     font-weight: normal;
     margin-left: 1px;
